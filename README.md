@@ -17,6 +17,56 @@ lands in a tidy shortlist; everything else is still logged so nothing is silentl
 
 ---
 
+## 🚀 Quick Start (zero → running in ~10 minutes)
+
+Same steps on **Mac** and **Windows** — only the last command differs. Run each line in a terminal
+(Mac: *Terminal*; Windows: *PowerShell*).
+
+**1. Install the three tools** (one time):
+```
+# Node.js: download the LTS installer from https://nodejs.org and run it, then:
+npm install -g @anthropic-ai/claude-code    # the AI that runs the scout
+npm install -g agent-browser                # the tool that drives the browser
+claude                                       # run once and sign in with your Claude account
+```
+
+**2. Get this repo:**
+```
+git clone https://github.com/yossi2505/super-position.git
+cd super-position
+```
+
+**3. Log in to LinkedIn once** (opens a browser — sign in by hand, then close it):
+```
+agent-browser --profile ~/.linkedin-scout-profile --headed open "https://www.linkedin.com/login"
+```
+
+**4. Make it yours** — open the `job-search/` folder and edit these three files. Each one currently
+holds a fictional *example* ("Jordan", a data analyst) so you can see the shape — **replace the
+example content with your own:**
+| File | What to put there |
+|------|-------------------|
+| `job-search/criteria.md` | Who you are, what you want, what to avoid, your score threshold. **Most important.** |
+| `job-search/role-keywords.md` | The searches to run — the phrases you'd type into LinkedIn. |
+| `job-search/companies.md` | Companies you'd love to work at, one per line. |
+
+**5. Run it:**
+```
+./run-scout.sh          # Mac / Linux
+.\run-scout.ps1         # Windows (PowerShell)
+```
+
+**6. Read your results:** open **`job-search/results/this-week.md`**. That's it. ✅
+
+**Run it automatically every day (optional):**
+- **Mac:** `crontab -e`, then add — `0 9 * * * /full/path/to/super-position/run-scout.sh`
+- **Windows:** *Task Scheduler → Create Basic Task → Daily →* start `powershell.exe` with argument
+  `-File "C:\full\path\to\super-position\run-scout.ps1"`.
+
+*(Scroll down for the same steps with more detail, and troubleshooting.)*
+
+---
+
 ## What you get after a run
 
 All under `job-search/results/` (these stay on your machine — they're never uploaded):
@@ -140,8 +190,9 @@ LinkedIn searches themselves.
 
 ## Privacy
 
-Your profile, your searches, and your results all stay local — they're in `.gitignore` and are
-never committed. This repository ships only the *tool* and blank templates.
+Your profile, your searches, and your results all stay local — the results folder is in
+`.gitignore` and is never committed. This repository ships only the *tool* and a fictional example
+config; fill in your own and it stays on your machine.
 
 ---
 
