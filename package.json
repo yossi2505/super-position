@@ -1,0 +1,9 @@
+{
+  "name": "super-position",
+  "version": "1.0.0",
+  "description": "An AI job scout that searches LinkedIn, scores every role against your own profile, and surfaces only the ones worth your attention. Runs on Claude Code.",
+  "license": "MIT",
+  "dependencies": {
+    "agent-browser": "^0.27.1"
+  }
+}
